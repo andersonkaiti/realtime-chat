@@ -1,2 +1,3 @@
 packages:
   - "ws-api"
+  - "frontend"
