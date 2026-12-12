@@ -24,6 +24,8 @@
 
     "paths": {
       "@components/*": ["./src/components/*"],
+      "@entities/*": ["./src/entities/*"],
+      "@hooks/*": ["./src/hooks/*"],
       "@providers/*": ["./src/providers/*"],
       "@/*": ["./src/*"]
     }
