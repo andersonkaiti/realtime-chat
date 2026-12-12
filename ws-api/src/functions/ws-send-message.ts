@@ -23,7 +23,11 @@ export async function handler(event: APIGatewayProxyWebsocketEventV2) {
       Items.map(async (item) => {
         const postToConnectionCommand = new PostToConnectionCommand({
           ConnectionId: item.connectionId,
-          Data: JSON.stringify(message),
+          Data: JSON.stringify({
+            connectionId: event.requestContext.connectionId,
+            own: event.requestContext.connectionId === item.connectionId,
+            message,
+          }),
         })
 
         await apiGatewayClient.send(postToConnectionCommand)
