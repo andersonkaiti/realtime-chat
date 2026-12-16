@@ -23,9 +23,16 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
 
+    "noImplicitOverride": true,
+
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+
     "paths": {
-      "@clients/*": ["./src/clients/*"],
-      "@functions/*": ["./src/functions/*"],
+      "@application/*": ["./src/application/*"],
+      "@domain/*": ["./src/domain/*"],
+      "@infra/*": ["./src/infra/*"],
+      "@kernel/*": ["./src/kernel/*"],
       "@shared/*": ["./src/shared/*"],
       "@app-types/*": ["./src/types/*"],
       "@/*": ["./src/*"]

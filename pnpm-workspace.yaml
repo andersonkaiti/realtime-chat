@@ -1,3 +1,6 @@
 packages:
   - "ws-api"
   - "frontend"
+allowBuilds:
+  '@swc/core': true
+  esbuild: true

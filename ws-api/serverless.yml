@@ -35,28 +35,26 @@ package:
 
 build:
   esbuild:
-    minify: true
-    bundle: true
-    sourcemap: false
+    configFile: ./esbuild.config.mts
 
 functions:
   wsConnect:
-    handler: src/functions/ws-connect.handler
+    handler: src/infra/functions/ws-connect.handler
     events:
       - websocket:
           route: $connect
   wsDisconnect:
-    handler: src/functions/ws-disconnect.handler
+    handler: src/infra/functions/ws-disconnect.handler
     events:
       - websocket:
           route: $disconnect
   wsSendMessage:
-    handler: src/functions/ws-send-message.handler
+    handler: src/infra/functions/ws-send-message.handler
     events:
       - websocket:
           route: sendMessage
   wsGarbageCollector:
-    handler: src/functions/ws-garbage-collector.handler
+    handler: src/infra/functions/ws-garbage-collector.handler
     events:
       - eventBridge:
           enabled: true
