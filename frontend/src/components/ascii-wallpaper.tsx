@@ -1,11 +1,6 @@
 import { cn } from 'cn'
 import { useEffect, useRef } from 'react'
 
-// A still, grey, dithered ASCII landscape behind the app: a globe rising
-// between hills, speech-bubble clouds, stars and a little antenna face
-// listening for messages. Drawn on a canvas (again only on resize or theme
-// change) so it can fill any viewport cheaply.
-
 const FONT_SIZE = 10
 const LINE_HEIGHT = 10
 const FONT = `${FONT_SIZE}px "Geist Mono Variable", ui-monospace, monospace`
@@ -54,7 +49,6 @@ function drawScene(
     }
   }
 
-  // Stars.
   for (let row = 0; row < horizon; row++) {
     for (let col = 0; col < cols; col++) {
       const h = hash(col, row)
@@ -67,7 +61,6 @@ function drawScene(
     }
   }
 
-  // The globe.
   const cx = cols / 2
   const cy = horizon - rows * 0.01
   const radius = rows * 0.15
@@ -103,7 +96,6 @@ function drawScene(
     }
   }
 
-  // Speech-bubble clouds.
   const clouds: Cloud[] = [
     { x: 0.16, y: 0.04, w: 40, h: 9, tail: 1 },
     { x: 0.84, y: 0.03, w: 32, h: 7, tail: -1 },
@@ -113,7 +105,6 @@ function drawScene(
     const left = Math.round(cols * cloud.x - cloud.w / 2)
     const top = Math.round(rows * cloud.y)
 
-    // A puffy outline: overlapping circles over a flat base.
     const puffs = [
       [0.24, 0.62, 0.36],
       [0.45, 0.42, 0.56],
@@ -147,7 +138,6 @@ function drawScene(
       }
     }
 
-    // Tail pointing down and away, like a bubble's.
     const tailCol =
       cloud.tail === 1
         ? left + Math.round(cloud.w * 0.7)
@@ -162,8 +152,6 @@ function drawScene(
     }
   }
 
-  // Three ridges of hills, back to front, lower in the middle so the globe
-  // shows through the valley. Each hides whatever is behind it.
   const ridges = [0, 1, 2].map((layer) =>
     Array.from({ length: cols }, (_, col) => {
       const x = col * cellWidth
@@ -202,7 +190,6 @@ function drawScene(
     }
   })
 
-  // The antenna face sitting on the front hill, listening for messages.
   const front = ridges[2]
   const fx = Math.round(cols * 0.79)
   let ground = rows
@@ -227,7 +214,6 @@ function drawScene(
     put(fx + 2 + wave * 2, faceRow - 2, { ch: ')', alpha: 0.8 - wave * 0.2 })
   }
 
-  // Paint.
   ctx.font = FONT
   ctx.textBaseline = 'top'
   ctx.fillStyle = color
@@ -279,7 +265,6 @@ export function AsciiWallpaper({ className }: IAsciiWallpaperProps) {
         Math.ceil(width / cellWidth),
         Math.ceil(height / LINE_HEIGHT),
         cellWidth,
-        // The grey depends on the theme, so read it at draw time.
         getComputedStyle(probe).color,
       )
     }

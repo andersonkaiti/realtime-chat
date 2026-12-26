@@ -43,9 +43,6 @@ export function ChatSkeleton() {
   )
 }
 
-// transitions.dev "skeleton loader and reveal" for a block whose height comes
-// from its content: the content layer stays in flow (the recipe makes both
-// layers absolute) and the skeleton sits on top of it until the socket opens.
 export function SkeletonReveal({
   isLoading,
   skeleton,

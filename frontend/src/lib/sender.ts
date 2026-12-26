@@ -1,7 +1,3 @@
-// Each connection is anonymous: its connectionId is the only identity it has.
-// Derive a stable chart colour, a short handle and an icon from it so
-// people can tell senders apart.
-
 const CHART_COLORS = 5
 
 function hash(value: string) {
@@ -20,7 +16,6 @@ export function getSenderColor(connectionId: string, own: boolean) {
     : `var(--chart-${(hash(connectionId) % CHART_COLORS) + 1})`
 }
 
-// Picks one of `count` options (an icon, say) for a connection, stably.
 export function pickForSender(connectionId: string, count: number) {
   return hash(connectionId) % count
 }

@@ -15,7 +15,6 @@ interface IMessageFormProps {
 }
 
 export function MessageForm({ inputRef, onSubmit }: IMessageFormProps) {
-  // Enter sends, Shift+Enter breaks the line.
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (
       event.key === 'Enter' &&

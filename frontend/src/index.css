@@ -131,13 +131,11 @@
   }
 }
 
-/* Raised surface: hairline border over a flat, faint tint. */
 @utility surface {
   border: 1px solid var(--border);
   background-color: oklch(from var(--foreground) l c h / 0.03);
 }
 
-/* Skeleton shimmer: a soft band of light sweeping across the placeholder. */
 @keyframes skeleton-shimmer {
   to {
     transform: translateX(100%);
@@ -170,7 +168,6 @@
   }
 }
 
-/* Sender colours as readable text: darker in light mode, lighter in dark. */
 @utility text-sender {
   color: oklch(from var(--sender) min(l, 0.55) c h);
 
@@ -179,16 +176,12 @@
   }
 }
 
-/* Transitions (transitions.dev) ---------------------------------------- */
-
 :root {
-  /* Motion tokens */
   --duration-fast: 250ms;
   --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
   --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
   --distance-micro: 4px;
 
-  /* Skeleton loader and reveal */
   --pulse-dur: 1000ms;
   --pulse-count: 1;
   --pulse-min: 0.5;
@@ -196,20 +189,17 @@
   --reveal-blur: 2px;
   --reveal-ease: ease-in-out;
 
-  /* Shimmer text */
   --shimmer-dur: 2000ms;
   --shimmer-base: var(--muted-foreground);
   --shimmer-highlight: var(--foreground);
   --shimmer-band: 400%;
   --shimmer-ease: linear;
 
-  /* Number subtle change */
   --subtle-dur: 455ms;
   --subtle-distance: 0.14em;
   --subtle-blur: 0.042em;
   --subtle-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Button press and hover */
   --press-hover-in: 120ms;
   --press-hover-out: 200ms;
   --press-dur: 80ms;
@@ -218,14 +208,12 @@
   --press-icon-scale: 0.95;
   --press-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* List row enter and exit */
   --rows-enter: 250ms;
   --rows-exit: 150ms;
   --rows-collapse: 200ms;
   --rows-distance: 4px;
   --rows-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Toast open / close (used for a message bubble rising in) */
   --toast-open: 350ms;
   --toast-close: 250ms;
   --toast-distance: 16px;
@@ -234,7 +222,6 @@
   --toast-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Skeleton loader and reveal */
 .t-skel {
   position: relative;
 }
@@ -296,14 +283,6 @@
   }
 }
 
-/* Shimmer text */
-/* Two-layer construction:
-   1. The base text renders normally in --shimmer-base.
-   2. ::before duplicates it via content: attr(data-text),
-      paints a transparent → highlight → transparent gradient
-      onto it, and clips that gradient to the glyphs via
-      background-clip: text. Animating background-position
-      sweeps the band across the text. */
 .t-shimmer {
   position: relative;
   display: inline-block;
@@ -345,7 +324,6 @@
   }
 }
 
-/* Number subtle change */
 .t-subtle-number {
   display: inline-flex;
   align-items: baseline;
@@ -396,7 +374,6 @@
   }
 }
 
-/* Button press and hover */
 .t-press {
   transition:
     scale var(--press-release) var(--press-ease),
@@ -425,21 +402,18 @@
   }
 }
 
-/* List row enter and exit. Adapted: only the slot motion is kept, so the
-   list grows instead of jumping; the message itself rises in with the
-   toast recipe below, which replaces the row's fade and flash. */
 .t-row {
   display: grid;
   grid-template-rows: 1fr;
   transition: grid-template-rows var(--rows-enter) var(--rows-ease);
 }
-/* Closing: the content fades first, then the slot folds after it. */
+
 .t-row[data-state="closed"] {
   grid-template-rows: 0fr;
   transition: grid-template-rows var(--rows-collapse) var(--rows-ease)
     var(--rows-exit);
 }
-/* The 0fr track can only collapse a child that clips itself. */
+
 .t-row-clip {
   min-height: 0;
   overflow: hidden;
@@ -451,7 +425,6 @@
   }
 }
 
-/* Toast open / close */
 .t-toast {
   opacity: 0;
   transform: translateY(var(--toast-distance)) scale(var(--toast-scale));

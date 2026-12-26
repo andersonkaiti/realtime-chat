@@ -73,9 +73,6 @@ export function MessageList({ messages, scrollToRef }: IMessageListProps) {
   )
 }
 
-// transitions.dev "list row enter" + "toast open": the row opens its slot on
-// grid-template-rows (so the list grows instead of jumping) while the
-// message rises in from below, growing out of its sender's corner.
 function MessageRow({
   own,
   className,
@@ -88,15 +85,11 @@ function MessageRow({
   const rowRef = useRef<HTMLDivElement>(null)
   const [isOpen, setIsOpen] = useState(false)
 
-  // Force a reflow so the closed state is computed before it opens; the
-  // change then transitions instead of snapping.
   useLayoutEffect(() => {
     void rowRef.current?.offsetHeight
     setIsOpen(true)
   }, [])
 
-  // The list scrolled to the end while this row was still folded; once it
-  // has opened, make sure all of it is in view.
   function handleTransitionEnd(event: TransitionEvent<HTMLDivElement>) {
     if (
       event.target === event.currentTarget &&

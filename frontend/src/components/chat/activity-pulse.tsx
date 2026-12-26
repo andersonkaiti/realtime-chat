@@ -3,9 +3,6 @@ import { useNow } from '@hooks/use-now'
 import { cn } from 'cn'
 import { SubtleNumber } from './subtle-number'
 
-// Message activity over the last five minutes: one bar per ten seconds,
-// as tall as the number of messages in it. The busiest stretch stands out.
-
 const BUCKET_MS = 10_000
 const BUCKET_COUNT = 30
 
@@ -40,7 +37,6 @@ export function ActivityPulse({ messages }: IActivityPulseProps) {
   const total = buckets.reduce((sum, bucket) => sum + bucket.count, 0)
   const max = Math.max(1, ...buckets.map((bucket) => bucket.count))
 
-  // The latest bucket holding the peak, and its busy neighbours, stand out.
   const peakIndex = buckets.findLastIndex(
     (bucket) => bucket.count === max && bucket.count > 0,
   )
@@ -78,7 +74,7 @@ export function ActivityPulse({ messages }: IActivityPulseProps) {
       </p>
 
       <div aria-hidden className="relative mt-3 select-none">
-        <div className="border-sidebar-foreground/10 relative flex h-24 items-end gap-[3px] border-b pb-1">
+        <div className="border-sidebar-foreground/10 relative flex h-24 items-end gap-0.75 border-b pb-1">
           {buckets.map((bucket, index) => (
             <span
               key={bucket.id}

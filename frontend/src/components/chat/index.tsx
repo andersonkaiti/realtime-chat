@@ -60,8 +60,6 @@ export function Chat() {
           <main className="bg-background/50 flex min-w-0 flex-1 flex-col overflow-clip backdrop-blur-[6px] md:my-2 md:mr-2 md:rounded-xl">
             <ChatHeader isConnected={!isLoading} />
 
-            {/* transitions.dev "skeleton loader and reveal": both layers share the
-            slot and cross-fade once the socket opens. */}
             <div
               className={cn(
                 't-skel min-h-0 flex-1',

@@ -36,9 +36,6 @@ export function ChatHeader({ isConnected }: IChatHeaderProps) {
   )
 }
 
-// While connecting, the dot pings and the label shimmers (transitions.dev
-// "shimmer text"); once connected, the dot settles and the labels cross-fade
-// in place. Both labels share one grid cell, so nothing moves or resizes.
 function StatusText({ isConnected }: IChatHeaderProps) {
   return (
     <span className="inline-flex items-center gap-2">
