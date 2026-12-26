@@ -3,11 +3,7 @@ import { cn } from 'cn'
 import { getSenderName } from '@/lib/sender'
 import { ActivityPulse } from './activity-pulse'
 import { SenderAvatar } from './sender-avatar'
-import {
-  ActivitySkeleton,
-  ParticipantsSkeleton,
-  SkeletonReveal,
-} from './skeleton'
+import { ParticipantsSkeleton, SkeletonReveal } from './skeleton'
 import { SubtleNumber } from './subtle-number'
 
 interface IChatSidebarProps {
@@ -48,9 +44,7 @@ export function ChatSidebar({ messages, isLoading }: IChatSidebarProps) {
         aria-labelledby="activity-title"
         className="surface rounded-xl p-3"
       >
-        <SkeletonReveal isLoading={isLoading} skeleton={<ActivitySkeleton />}>
-          <ActivityPulse messages={messages} />
-        </SkeletonReveal>
+        <ActivityPulse messages={messages} isLoading={isLoading} />
       </section>
 
       <section

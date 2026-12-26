@@ -1,6 +1,8 @@
+import { Skeleton } from '@components/ui/skeleton'
 import type { Message } from '@entities/message'
 import { useNow } from '@hooks/use-now'
 import { cn } from 'cn'
+import { SkeletonReveal } from './skeleton'
 import { SubtleNumber } from './subtle-number'
 
 const BUCKET_MS = 10_000
@@ -14,9 +16,10 @@ const timeFormatter = new Intl.DateTimeFormat('pt-BR', {
 
 interface IActivityPulseProps {
   messages: Message[]
+  isLoading: boolean
 }
 
-export function ActivityPulse({ messages }: IActivityPulseProps) {
+export function ActivityPulse({ messages, isLoading }: IActivityPulseProps) {
   const now = useNow(1_000)
   const lastBucket = Math.floor(now / BUCKET_MS)
   const firstBucket = lastBucket - BUCKET_COUNT + 1
@@ -52,26 +55,46 @@ export function ActivityPulse({ messages }: IActivityPulseProps) {
         className="text-sidebar-foreground/70 flex h-6 items-center justify-between text-xs font-medium"
       >
         Últimos 5 minutos
-        <SubtleNumber value={total} />
+        <SkeletonReveal
+          isLoading={isLoading}
+          className="min-w-4"
+          skeleton={
+            <div className="flex h-full items-center">
+              <Skeleton className="skeleton-shimmer h-3 w-full animate-none rounded-sm" />
+            </div>
+          }
+        >
+          <SubtleNumber value={total} />
+        </SkeletonReveal>
       </h2>
 
-      <p
-        className={cn(
-          'mt-2 inline-flex h-6 items-center gap-1.5 text-xs tabular-nums',
-          peakIndex < 0 && 'invisible',
-        )}
+      <SkeletonReveal
+        isLoading={isLoading}
+        className="mt-2"
+        skeleton={
+          <div className="flex h-full items-center">
+            <Skeleton className="skeleton-shimmer h-3 w-32 animate-none rounded-sm" />
+          </div>
+        }
       >
-        {peakIndex >= 0 && (
-          <>
-            <span>
-              {timeFormatter.format(buckets[peakIndex].id * BUCKET_MS)}
-            </span>
-            <span className="text-sidebar-foreground/60">
-              {max} {max === 1 ? 'mensagem' : 'mensagens'}
-            </span>
-          </>
-        )}
-      </p>
+        <p
+          className={cn(
+            'inline-flex h-6 items-center gap-1.5 text-xs tabular-nums',
+            peakIndex < 0 && 'invisible',
+          )}
+        >
+          {peakIndex >= 0 && (
+            <>
+              <span>
+                {timeFormatter.format(buckets[peakIndex].id * BUCKET_MS)}
+              </span>
+              <span className="text-sidebar-foreground/60">
+                {max} {max === 1 ? 'mensagem' : 'mensagens'}
+              </span>
+            </>
+          )}
+        </p>
+      </SkeletonReveal>
 
       <div aria-hidden className="relative mt-3 select-none">
         <div className="border-sidebar-foreground/10 relative flex h-24 items-end gap-0.75 border-b pb-1">

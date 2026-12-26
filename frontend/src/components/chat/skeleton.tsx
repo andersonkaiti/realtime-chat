@@ -76,31 +76,6 @@ export function SkeletonReveal({
   )
 }
 
-export function ActivitySkeleton() {
-  return (
-    <div>
-      <div className="text-sidebar-foreground/70 flex h-6 items-center justify-between text-xs font-medium">
-        Últimos 5 minutos
-        <Skeleton className="skeleton-shimmer h-3 w-4 animate-none rounded-sm" />
-      </div>
-
-      <div className="mt-2 inline-flex h-6 items-center">
-        <Skeleton className="skeleton-shimmer h-3 w-32 animate-none rounded-sm" />
-      </div>
-
-      <div className="mt-3">
-        <Skeleton className="skeleton-shimmer h-24 w-full animate-none rounded-lg" />
-
-        <div className="text-sidebar-foreground/50 mt-2 flex justify-between text-[0.6875rem]">
-          <span>-5 min</span>
-          <span>-2:30</span>
-          <span>agora</span>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 const PARTICIPANT_WIDTHS = ['w-24', 'w-20', 'w-28']
 
 export function ParticipantsSkeleton() {
