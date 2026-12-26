@@ -4,7 +4,8 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from '@components/ui/input-group'
-import { SendIcon } from 'lucide-react'
+import { SentIcon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
 import type { RefObject, SubmitEvent } from 'react'
 
 interface IMessageFormProps {
@@ -29,7 +30,7 @@ export function MessageForm({ inputRef, onSubmit }: IMessageFormProps) {
             size="icon-sm"
             className="ml-auto"
           >
-            <SendIcon />
+            <HugeiconsIcon icon={SentIcon} />
             <span className="sr-only">Enviar</span>
           </InputGroupButton>
         </InputGroupAddon>

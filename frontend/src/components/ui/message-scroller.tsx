@@ -6,7 +6,8 @@ import {
   useMessageScrollerVisibility,
 } from '@shadcn/react/message-scroller'
 import { cn } from 'cn'
-import { ArrowDownIcon } from 'lucide-react'
+import { ArrowDown01Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
 import type { ComponentProps } from 'react'
 
 function MessageScrollerProvider(
@@ -104,7 +105,7 @@ function MessageScrollerButton({
     >
       {children ?? (
         <>
-          <ArrowDownIcon />
+          <HugeiconsIcon icon={ArrowDown01Icon} />
           <span className="sr-only">
             {direction === 'end' ? 'Scroll to end' : 'Scroll to start'}
           </span>
